@@ -14,10 +14,18 @@
 
 # debug
 npm-debug.log*
+*.log
 
-# env files
-.env*.local
-.env
+# env files (secrets stay local; only the template is committed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# raw source assets (phone screenshots + original video frames, ~26 MB).
+# Their processed outputs are committed in public/ and data/; keep the originals locally.
+/assets-src/
 
 # typescript
 *.tsbuildinfo

@@ -11,7 +11,11 @@ npm run dev            # http://localhost:3000
 npm run build && npm start
 ```
 
-In production set `NEXT_PUBLIC_SITE_URL=https://<your-domain>` (used for canonical / Open Graph URLs).
+Canonical / Open Graph URLs use `NEXT_PUBLIC_SITE_URL` when set (custom domain); on Vercel they fall back to the
+project's production domain automatically.
+
+Deploy: the repo is a standard Next.js app — `vercel --prod`, or import it in Vercel (framework preset: Next.js).
+Optional env vars for a shared order counter: see [Orders](#orders) and `.env.example`.
 
 ## Update content
 
@@ -22,6 +26,9 @@ In production set `NEXT_PUBLIC_SITE_URL=https://<your-domain>` (used for canonic
 | Interface copy (Arabic MSA / French) | `lib/i18n/ar.ts`, `lib/i18n/fr.ts` |
 | Dish photos | `scripts/process-images.mjs` → `PHOTOS` |
 | Hero frame sequence | `assets-src/sequence/*.jpg` |
+
+`assets-src/` (original screenshots and video frames) is kept out of git; its processed outputs are committed
+(`public/menu`, `public/sequence`, `data/*.json`), so the site builds without it.
 
 **New dish photo:** put the screenshot in `assets-src/screenshots/`, add a crop entry to `PHOTOS`
 (`[left, top, width, height]`, aim for 4:3), run `npm run assets`, then reference its `id` in `data/menu.ts`.

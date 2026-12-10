@@ -1,0 +1,106 @@
+{
+  "maro-hout-full": {
+    "id": "maro-hout-full",
+    "src": "/menu/maro-hout-full.webp",
+    "width": 880,
+    "height": 660,
+    "alt": "مارو والحوت مع كأس عصير بيصام",
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAgCdASoQAAwAA4BaJbACdFQA5/8Wrd2/+St8zT+KdAD+76lnovo1EBh90VaPSleoXKUDZR/r/GX1LOwh94pTmTOyX2P16US0zDydjPmy076+eUBkZvLsPb7DjtarSI1qziQ2G9rjwreEK3sz6XgA"
+  },
+  "maro-hout-half": {
+    "id": "maro-hout-half",
+    "src": "/menu/maro-hout-half.webp",
+    "width": 720,
+    "height": 540,
+    "alt": "نصف ماكلة مارو والحوت",
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAgCdASoQAAwAA4BaJbACdLoAfigC6qIj/WkJk5bIAADiWVJjLMfDD9UOKfKLtsq6ltKSwsSG2ObGA9McUSiQ+yw6RUJCdbN8w0AQiHdALs+0Ryk84hAYKlRxa5s+o52pk5RhhBXTdx6eB/SrfGXPkGtZGIIp8wmHDKkvuAA="
+  },
+  "maro-coreen": {
+    "id": "maro-coreen",
+    "src": "/menu/maro-coreen.webp",
+    "width": 662,
+    "height": 496,
+    "alt": "مارو كوريين بقطعة حوت مشوية وليمون",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAwAA4BaJbACdAEKprgJ7nvoAAD+5vIH5O9VwOHUhD+W76SoQBtfG742KuPiD3JHlyUO2+PJfXkPz2Ilqty2FnuWuRbon7/rBhcd4QN/IMvVvX8KxP1inOp5fmebAoAAAA=="
+  },
+  "tabsil-6": {
+    "id": "tabsil-6",
+    "src": "/menu/tabsil-6.webp",
+    "width": 818,
+    "height": 614,
+    "alt": "طبسيل مارو والحوت لستة أشخاص",
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAwAA4BaJagCdAEfZs9pvdSAAP4GtHTAxtu6jH/qOWFZfI0ide1AuPmkA4fAPMAL368vST46Obc3s6Q+GqXwpv/V5aYYL6cJMl4vs+LZuMrXCp4NQBbOSSFAgAAA"
+  },
+  "maro-family": {
+    "id": "maro-family",
+    "src": "/menu/maro-family.webp",
+    "width": 760,
+    "height": 570,
+    "alt": "صينية مارو والحوت العائلية",
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQAgCdASoQAAwAA4BaJbACdLoAEJYZXBrRUryAAAD9tElSU9o7cz1fmBW3xzoOLnrsIXAApUEmaZhUYOBMl3QqHFY6sUfthipnAkziJAXGG5MGPg8OQRKbqhbEVHzx014z6Fgk5Fxm+uvL3aDHx4XH5cShEQtfCAA="
+  },
+  "kabsa-plate": {
+    "id": "kabsa-plate",
+    "src": "/menu/kabsa-plate.webp",
+    "width": 760,
+    "height": 570,
+    "alt": "كبسة دجاج بالأرز المتبل واللوز",
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwAgCdASoQAAwAA4BaJbACdLoAAzs8kXAvEAD+3fnB5Q1vmGJEPETXziXUZFI/d0JO2tw6oTEXYk60csMGQTt7ZnvJS8xMkPiePSvR5Y91t3KXwzVlxOCn5/M/BhjFVjAGtZ0Q24JpyVn5fZrgm8g0CT+iUHAA"
+  },
+  "kabsa-1": {
+    "id": "kabsa-1",
+    "src": "/menu/kabsa-1.webp",
+    "width": 500,
+    "height": 376,
+    "alt": "كبسة بفخذ دجاج واحد",
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAQCdASoQAAwAA4BaJbACdAEebL5iFwAA/oLd+GV8BeEIXLYH04hTrl94Jr+IVQ2YO2UhOVs5VH1nn44Yc0n+Tu5um2FncNrMXPl2iQxnsB5qWf0gHaQS/wHI5dAxp63Gyz/myW4L5+K9HcOCT4UR3lYgAA=="
+  },
+  "kabsa-2": {
+    "id": "kabsa-2",
+    "src": "/menu/kabsa-2.webp",
+    "width": 424,
+    "height": 318,
+    "alt": "كبسة بفخذين دجاج",
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAgCdASoQAAwAA4BaJbACdLoAyv8ED2m4WCTvgAD5E+MfecH0nSLhFoeOWlFhsybiNmsellCo7GgQ5EvOBOnxQFfFH/K/oEIu9vg4aauowgRQSu+oh8PAAcyaTX+3xnVAFxCWdhWbs1FXH+XmgCCjP111chxrEAAAAA=="
+  },
+  "kabsa-3": {
+    "id": "kabsa-3",
+    "src": "/menu/kabsa-3.webp",
+    "width": 460,
+    "height": 344,
+    "alt": "كبسة بثلاثة أفخاذ دجاج",
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAgCdASoQAAwAA4BaJbACdLoAEJWZcMaGU1SHmXWAAP1T9sb1v5ejCFxtkxtnVjHXTI+Pl/Z4MB3jG/B0PxnEmAO1EmOQJuY4bL+yNzt72CYNUQH3SV+WbCCnIs/KHwK70FmKMJ3hfsjNxUN95KiAQAA="
+  },
+  "basmati-plain": {
+    "id": "basmati-plain",
+    "src": "/menu/basmati-plain.webp",
+    "width": 432,
+    "height": 324,
+    "alt": "أرز بسمتي متبل بدون دجاج",
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQAgCdASoQAAwAA4BaJbACdLoA4wAG3dhjfuMsgAD2uoMiTkycVo6dtnVqEvkfmFHGscOFLfEVXya2pbQeB7TAVJnW0/cp/JGykk33JAAvjBk84LS0GgbgtmcxP6vvBuG32E9mx2aP7bdfH+/D6AQplQRA54wAAAA="
+  },
+  "bissam": {
+    "id": "bissam",
+    "src": "/menu/bissam.webp",
+    "width": 880,
+    "height": 660,
+    "alt": "كأس عصير بيصام بالثلج والليمون",
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAwAA4BaJYwCw7EPDoufAAD++Rb+d6tTFn7ZO2Ent5bx9EQfYchI6EUGihqLAOXoAAAA"
+  },
+  "yassa": {
+    "id": "yassa",
+    "src": "/menu/yassa.webp",
+    "width": 880,
+    "height": 660,
+    "alt": "طبق ياسا بالدجاج والبصل",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAQCdASoQAAwAA4BaJbACdAYwm2DAAAAA/NgjrlxaUljyPpAehk8FVnT03FyyD7knwvO0+LmjEHRz7G1x9/pQm2FbK/gq3dsFTuLVf5J4aWk/a0NyWOnLBRj+VeqoW+7v4qeUjAA="
+  },
+  "kej-maro": {
+    "id": "kej-maro",
+    "src": "/menu/kej-maro.webp",
+    "width": 820,
+    "height": 616,
+    "alt": "كج مارو، أرز بالدجاج والخضر",
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQAgCdASoQAAwAA4BaJbACdAdwLfIq0PSdcLQAAADwEOJhy9XXLr7uJ3s7ZSMulHKjakKctZCMbhbkvTrmbkLsj4rax6CTpb5FxddshFlnqE51ACymmyR4C0ZJf8o7dznrp/GZkEkeN2zVr508g0mSqJc8AA=="
+  }
+}

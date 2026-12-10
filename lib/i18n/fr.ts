@@ -1,0 +1,231 @@
+import type { OpenState } from '../hours';
+import { CITY } from '../site';
+import type { Dictionary } from './ar';
+
+const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const itemCount = (n: number) => plural(n, 'article', 'articles');
+
+/** French copy. The city is always "Laayoune — Ville de Laâyoune" (CITY.labelFr). */
+export const fr: Dictionary = {
+  meta: {
+    title: `Marouzine — مارو زين | Cuisine africaine & Kabsa · ${CITY.labelFr}`,
+  },
+  lang: {
+    group: 'Langue du site',
+  },
+  a11y: {
+    skipToMenu: 'Aller à la carte',
+  },
+  quickWa: 'Bonjour, je souhaite passer une commande chez Marouzine 🍽️',
+  itemCount,
+  phones: {
+    primary: 'Ligne principale',
+    secondary: 'Seconde ligne',
+  },
+  days: DAYS,
+  status: {
+    open: 'Ouvert',
+    closingSoon: 'Ferme bientôt',
+    closedNow: 'Fermé',
+    closed: 'Fermé',
+    detail(state: OpenState): string {
+      switch (state.kind) {
+        case 'open':
+          return `Ouvert jusqu’à ${state.until}`;
+        case 'closing':
+          return `Ferme dans ${state.minutesLeft} min`;
+        case 'opens-today':
+          return `Ouvre aujourd’hui à ${state.at}`;
+        case 'opens-later':
+          return state.tomorrow ? `Ouvre demain à ${state.at}` : `Ouvre ${(DAYS[state.day] ?? '').toLowerCase()} à ${state.at}`;
+        case 'closed':
+          return '';
+      }
+    },
+  },
+  nav: {
+    label: 'Navigation principale',
+    home: 'Marouzine — retour en haut',
+    links: { menu: 'La carte', hours: 'Horaires', location: 'Adresse' },
+    whatsapp: 'WhatsApp',
+    cart: (n: number) => (n ? `Voir la commande — ${itemCount(n)}` : 'Voir la commande — panier vide'),
+  },
+  hero: {
+    sectionLabel: 'L’histoire du plat',
+    canvasLabel: 'Un plat de riz au poisson se compose sous vos yeux, avec un verre de jus de bissap bien frais, au fil du défilement',
+    badge: 'Cuisine africaine authentique',
+    reviews: (n: number) => `(${plural(n, 'avis', 'avis')} sur Google)`,
+    doorstep: 'Livraison à domicile',
+    scroll: 'Faites défiler',
+    fish: {
+      eyebrow: 'Riz au poisson',
+      eyebrowAlt: 'مارو والحوت',
+      title: 'Un riz parfumé avec soin et du poisson frais',
+      body: 'Riz maro mijoté à feu doux dans un bouillon de poisson aux épices africaines, avec carottes, aubergine, chou et piment.',
+      chips: ['Feu doux', 'Épices africaines', 'Légumes frais'],
+    },
+    bissam: {
+      eyebrow: 'Jus Bissam',
+      eyebrowAlt: 'بيصام',
+      title: 'La fraîcheur du bissap naturel',
+      bodyBefore: 'Hibiscus 100 % naturel, servi bien frais avec glaçons et citron. Offert avec la plupart des plats, ou seul pour',
+      bodyAfter: '.',
+      natural: '100 % naturel',
+      iced: 'Bien frais',
+    },
+    order: {
+      eyebrow: 'Commander',
+      title: 'Commandez maintenant sur WhatsApp',
+      subtitle: `Livraison rapide à domicile à ${CITY.labelFr}`,
+      browse: 'Voir la carte et commander',
+      whatsapp: 'WhatsApp direct',
+      schedule: 'Du mardi au dimanche',
+      closedDay: 'Fermé le lundi',
+    },
+    preparing: 'Préparation du plat…',
+  },
+  menu: {
+    badge: 'La carte',
+    badgeAlt: 'القائمة',
+    title: 'Choisissez votre plat… nous le livrons chez vous',
+    highlight: ['plat…'],
+    intro: 'Plats africains authentiques et Kabsa au riz basmati, avec du jus de bissap naturel. Appuyez sur + pour ajouter un plat à votre commande, puis envoyez-la-nous sur WhatsApp.',
+    categoriesLabel: 'Catégories de la carte',
+    searchLabel: 'Rechercher dans la carte',
+    searchPlaceholder: 'Rechercher : maro, kabsa, bissap…',
+    clearSearch: 'Effacer la recherche',
+    quickFilter: 'Filtres rapides :',
+    results: (n: number) => (n ? `${plural(n, 'plat affiché', 'plats affichés')}` : 'Aucun plat ne correspond'),
+    emptyTitle: 'Aucun plat ne correspond à votre recherche',
+    emptyBody: 'Essayez un autre mot, comme « maro » ou « kabsa », ou affichez tous les plats.',
+    showAll: 'Afficher tous les plats',
+    deliveryBefore: 'Livraison offerte avec les plats marqués « Livraison offerte », et',
+    deliveryAfter: `pour les autres commandes dans ${CITY.labelFr}.`,
+  },
+  dish: {
+    choosePortion: 'Choisissez la portion',
+    phoneConfirm: 'Confirmation par téléphone conseillée :',
+    freeDelivery: 'Livraison offerte',
+    deliveryFee: 'de livraison',
+    add: (name: string, portion: string, price: number, qty: number) =>
+      `Ajouter ${name} (${portion}, ${price} DH) à la commande${qty ? ` — déjà ${qty} dans la commande` : ''}`,
+    added: (name: string, portion: string, price: string) => `${name} (${portion}) ajouté — ${price}`,
+  },
+  summary: {
+    view: 'Voir la commande',
+    empty: 'Votre panier est vide',
+    hint: 'Appuyez sur + pour ajouter un plat',
+    freeDelivery: 'Livraison offerte',
+    deliveryFee: 'de livraison',
+    pickup: 'À emporter',
+    call: (phone: string) => `Appeler le restaurant au ${phone}`,
+    whatsapp: 'Écrivez-nous sur WhatsApp',
+  },
+  drawer: {
+    title: 'Votre commande',
+    close: 'Fermer',
+    items: 'Plats choisis',
+    remove: (name: string) => `Retirer ${name} de la commande`,
+    quantity: (name: string) => `Quantité — ${name}`,
+    increase: 'Ajouter un',
+    decrease: 'Retirer un',
+    removeOne: 'Retirer de la commande',
+    serviceMode: 'Mode de service',
+    delivery: 'Livraison',
+    deliveryHint: 'À domicile',
+    takeaway: 'À emporter',
+    takeawayHint: 'Au restaurant',
+    customer: 'Vos coordonnées',
+    name: 'Nom',
+    namePlaceholder: 'Nom complet',
+    phone: 'Téléphone',
+    address: 'Adresse / quartier',
+    addressPlaceholder: 'Ex. : Hay El Aouda, près de la mosquée…',
+    addressHint: `Livraison dans ${CITY.labelFr}.`,
+    pickupTitle: 'Retrait au restaurant',
+    openMaps: 'Ouvrir dans Google Maps',
+    notes: 'Remarques',
+    notesPlaceholder: 'Ex. : sans oignon, sauce à part…',
+    optional: '(facultatif)',
+    sendTo: 'Envoyer la commande au',
+    closedNotice: (detail: string) =>
+      `Le restaurant est fermé${detail ? ` (${detail.charAt(0).toLowerCase()}${detail.slice(1)})` : ''}. Vous pouvez envoyer votre commande : nous la confirmerons dès l’ouverture.`,
+    subtotal: 'Sous-total',
+    deliveryRow: 'Livraison',
+    pickup: 'À emporter',
+    free: 'Offerte',
+    freeHint: 'La livraison devient offerte si vous ajoutez un plat « Livraison offerte ».',
+    total: 'Total',
+    sending: 'Préparation de la commande…',
+    send: 'Envoyer la commande sur WhatsApp',
+    sendHint: 'WhatsApp s’ouvre avec la commande déjà rédigée — il suffit d’appuyer sur « Envoyer ».',
+    fixErrors: 'Veuillez corriger les champs signalés avant l’envoi.',
+    errors: {
+      name: 'Indiquez votre nom pour que nous identifiions la commande.',
+      phone: 'Numéro invalide — ex. : 06 12 34 56 78',
+      address: 'Indiquez votre quartier ou votre adresse pour la livraison.',
+    },
+    successTitle: 'Votre commande est prête sur WhatsApp !',
+    successTotal: 'Total',
+    successBefore: 'Terminez l’envoi sur WhatsApp au',
+    successAfter: ' : nous confirmerons votre commande au plus vite.',
+    reopen: 'Rouvrir WhatsApp',
+    backToMenu: 'Retour à la carte',
+    emptyTitle: 'Votre panier est vide',
+    emptyBody: 'Choisissez un plat dans la carte et appuyez sur + pour l’ajouter.',
+    browse: 'Voir la carte',
+    reopenLast: 'Rouvrir la dernière commande sur WhatsApp',
+  },
+  info: {
+    badge: 'Infos pratiques',
+    badgeAlt: 'زورونا',
+    title: 'Tout près de vous, à Hay El Aouda',
+    highlight: ['Aouda'],
+    intro: 'Ouvert du mardi au dimanche. Faites-vous livrer à domicile ou passez récupérer votre commande au restaurant.',
+    hoursTitle: 'Horaires',
+    today: 'Aujourd’hui',
+    locationTitle: 'Adresse',
+    mapTitle: `Carte : restaurant Marouzine à ${CITY.labelFr}`,
+    showMap: 'Afficher la carte interactive',
+    directions: 'Itinéraire sur Google Maps',
+    copy: 'Copier l’adresse',
+    copied: 'Adresse copiée',
+    contactTitle: 'Appelez-nous ou écrivez-nous sur WhatsApp',
+    call: 'Appeler',
+    whatsapp: 'WhatsApp',
+    reviewsTitle: 'Avis clients',
+    rating: (value: number) => `Note : ${value} sur 5`,
+    reviews: (n: number) => `${plural(n, 'avis', 'avis')} sur Google`,
+    follow: 'Suivez-nous',
+  },
+  footer: {
+    linksLabel: 'Liens rapides',
+    links: 'Liens',
+    menu: 'Carte & commande',
+    hours: 'Horaires',
+    location: 'Adresse',
+    contact: 'Contact',
+    instagram: 'Marouzine sur Instagram',
+    facebook: 'Marouzine sur Facebook',
+    rights: 'Tous droits réservés.',
+    country: 'Maroc',
+  },
+  wa: {
+    headline: (n: number) => `Commande #${n}`,
+    service: 'Service',
+    delivery: '🛵 Livraison',
+    takeaway: '🥡 À emporter',
+    name: 'Nom',
+    phone: 'Téléphone',
+    address: 'Adresse',
+    notes: 'Remarques',
+    items: '🍽️ Articles',
+    subtotal: 'Sous-total',
+    deliveryRow: 'Livraison',
+    deliveryNone: 'À emporter — sans livraison',
+    deliveryFree: 'Offerte ✅',
+    total: '💰 Total',
+  },
+};

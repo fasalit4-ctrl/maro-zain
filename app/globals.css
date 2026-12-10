@@ -1,0 +1,357 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Design tokens — primitive → semantic → component.
+   Colours are stored as RGB channels so Tailwind can apply /<alpha>.
+   Components only reference semantic tokens (via tailwind.config.ts).
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    /* ── Primitive ─────────────────────────────── */
+    --obsidian-950: 5 5 5; /* #050505 — sequence void */
+    --obsidian-925: 8 8 8;
+    --obsidian-900: 13 12 11;
+    --obsidian-850: 20 18 16;
+    --saffron-300: 253 186 116;
+    --saffron-500: 249 115 22; /* #F97316 */
+    --saffron-600: 234 88 12; /* #EA580C */
+    --hibiscus-400: 248 113 113;
+    --hibiscus-600: 220 38 38; /* #DC2626 */
+    --leaf-400: 74 222 128;
+    --wa-500: 37 211 102;
+    --wa-950: 3 22 11;
+    --sand-950: 24 10 2;
+    --white: 255 255 255;
+
+    /* ── Semantic ──────────────────────────────── */
+    --void: var(--obsidian-950);
+    --surface: var(--obsidian-900);
+    --surface-raised: var(--obsidian-850);
+    --surface-sunken: var(--obsidian-925);
+    --line: var(--white);
+    --ink: var(--white);
+    --primary: var(--saffron-500);
+    --primary-strong: var(--saffron-600);
+    --primary-soft: var(--saffron-300);
+    --on-primary: var(--sand-950);
+    --hibiscus: var(--hibiscus-600);
+    --hibiscus-soft: var(--hibiscus-400);
+    --whatsapp: var(--wa-500);
+    --on-whatsapp: var(--wa-950);
+    --success: var(--leaf-400);
+    --danger: var(--hibiscus-400);
+
+    /* ── Component ─────────────────────────────── */
+    --radius-card: 1.5rem;
+    --nav-height: 3.75rem;
+
+    /* ── Motion ────────────────────────────────── */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur-press: 90ms;
+    --dur-hover: 200ms;
+    --dur-reveal: 640ms;
+
+    color-scheme: dark;
+  }
+
+  html {
+    /* Non-static so Framer Motion's useScroll measures section offsets against the document. */
+    position: relative;
+    background: rgb(var(--void));
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: rgb(255 255 255 / 0.16) rgb(var(--void));
+    scrollbar-width: thin;
+  }
+
+  body {
+    /* Kerning is on by default; optimizeLegibility only slows text layout on Android. */
+    font-kerning: normal;
+  }
+
+  ::selection {
+    background: rgb(var(--primary) / 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--primary-soft));
+    outline-offset: 3px;
+  }
+
+  button,
+  [role='button'],
+  label[for],
+  summary {
+    touch-action: manipulation;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--void));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.14);
+    border: 2px solid rgb(var(--void));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--primary) / 0.6);
+  }
+}
+
+/* Lenis (smooth scroll) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@layer components {
+  /* ── Tactile controls ─────────────────────────────────────────────────────
+     Uses the individual `scale` / `translate` properties: composited, and they never
+     fight a Tailwind `transform` already on the element. Hover motion only on real
+     pointers; press feedback everywhere within ~90 ms.
+     .tactile        pills, chips, cards        hover 1.03
+     .tactile-lift   wide buttons (btn-*)       hover lift 2px
+     .tactile-icon   round icon buttons         hover 1.08 */
+  .tactile,
+  .tactile-lift,
+  .tactile-icon,
+  .btn-primary,
+  .btn-ghost,
+  .btn-whatsapp {
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition-property: scale, translate, background-color, border-color, color, box-shadow, opacity, filter;
+    transition-duration: var(--dur-hover);
+    transition-timing-function: var(--ease-press);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tactile:hover {
+      scale: 1.03;
+    }
+    .tactile-icon:hover {
+      scale: 1.08;
+    }
+    .tactile-lift:hover,
+    .btn-primary:hover,
+    .btn-ghost:hover,
+    .btn-whatsapp:hover {
+      scale: 1.015;
+      translate: 0 -2px;
+    }
+  }
+  .tactile:active,
+  .tactile-lift:active,
+  .tactile-icon:active,
+  .btn-primary:active,
+  .btn-ghost:active,
+  .btn-whatsapp:active {
+    scale: 0.95;
+    translate: none;
+    transition-duration: var(--dur-press);
+  }
+  :is(.tactile, .tactile-lift, .tactile-icon, .btn-primary, .btn-ghost, .btn-whatsapp):is(:disabled, [aria-disabled='true']) {
+    scale: none;
+    translate: none;
+    cursor: progress;
+  }
+
+  /* Light sweep across a button on hover (transform-only). */
+  .glint,
+  .btn-primary,
+  .btn-whatsapp {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .glint::after,
+  .btn-primary::after,
+  .btn-whatsapp::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.38) 50%, transparent 70%);
+    translate: -120% 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glint:hover::after,
+    .btn-primary:hover::after,
+    .btn-whatsapp:hover::after {
+      translate: 120% 0;
+      transition: translate 750ms var(--ease-out);
+    }
+  }
+
+  .btn-primary {
+    @apply inline-flex h-12 cursor-pointer select-none items-center justify-center gap-2 rounded-pill bg-primary px-6 text-base font-bold text-primary-on shadow-glow hover:bg-primary-soft;
+  }
+  .btn-ghost {
+    @apply inline-flex h-12 cursor-pointer select-none items-center justify-center gap-2 rounded-pill border border-white/15 bg-white/[0.06] px-6 text-base font-semibold text-white/90 hover:border-white/30 hover:bg-white/[0.1];
+  }
+  .btn-whatsapp {
+    @apply inline-flex h-14 cursor-pointer select-none items-center justify-center gap-2.5 rounded-pill bg-whatsapp px-6 text-base font-extrabold text-whatsapp-on shadow-[0_12px_32px_-12px_rgb(var(--whatsapp)/0.7)] hover:shadow-[0_16px_40px_-12px_rgb(var(--whatsapp)/0.85)] hover:brightness-110;
+  }
+
+  .field {
+    @apply h-12 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-base text-white/95 outline-none transition duration-200 placeholder:text-white/35 focus:border-primary/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-primary/15;
+  }
+  .field:focus-visible {
+    outline: none;
+  }
+
+  .eyebrow {
+    @apply text-[0.8125rem] font-bold text-primary-soft;
+  }
+
+  .drawer-label {
+    @apply text-sm font-extrabold text-white/90;
+  }
+
+  .skip-link {
+    @apply fixed left-1/2 top-3 z-[100] -translate-x-1/2 -translate-y-24 rounded-pill bg-primary px-5 py-2.5 text-sm font-bold text-primary-on transition-transform focus:translate-y-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Ambient backdrop textures */
+  .bg-hairline-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, #000 25%, transparent 75%);
+  }
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .bg-map-streets {
+    background-color: rgb(var(--surface-sunken));
+    background-image:
+      linear-gradient(28deg, transparent 47%, rgb(255 255 255 / 0.1) 48%, rgb(255 255 255 / 0.1) 52%, transparent 53%),
+      linear-gradient(118deg, transparent 46%, rgb(255 255 255 / 0.08) 47%, rgb(255 255 255 / 0.08) 50%, transparent 51%),
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      radial-gradient(circle at 50% 46%, rgb(var(--primary) / 0.18), transparent 45%);
+    background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px, 100% 100%;
+  }
+}
+
+/* Sections that are off-screen (or in a hidden tab) pause every CSS animation inside them. */
+[data-anim='paused'] *,
+[data-anim='paused'] *::before,
+[data-anim='paused'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Scroll reveals (Reveal, BlurText). Only elements that start below the fold are ever
+   "armed" (hidden), so server-rendered content never flashes and works without JS.
+   Opacity + translate only: no filter/blur, nothing that triggers layout or repaint. */
+[data-reveal] {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    translate var(--dur-reveal) var(--ease-out);
+}
+[data-reveal='armed'] {
+  opacity: 0;
+  translate: 0 18px;
+}
+.blur-text [data-blur-word] {
+  display: inline-block;
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    translate var(--dur-reveal) var(--ease-out);
+}
+.blur-text[data-reveal] {
+  transition: none;
+}
+.blur-text[data-reveal='armed'] {
+  opacity: 1;
+  translate: none;
+}
+.blur-text[data-reveal='armed'] [data-blur-word] {
+  opacity: 0;
+  translate: 0 0.35em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal='armed'],
+  .blur-text[data-reveal='armed'] [data-blur-word] {
+    opacity: 1;
+    translate: none;
+  }
+  :is(.tactile, .tactile-lift, .tactile-icon, .btn-primary, .btn-ghost, .btn-whatsapp):is(:hover, :active) {
+    scale: none !important;
+    translate: none !important;
+  }
+}
+
+/* Eased scrims (multi-stop, so the gradient never shows a hard starting edge). */
+.scrim-top {
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--void)) 0%,
+    rgb(var(--void) / 0.82) 22%,
+    rgb(var(--void) / 0.55) 45%,
+    rgb(var(--void) / 0.25) 68%,
+    rgb(var(--void) / 0.08) 85%,
+    rgb(var(--void) / 0) 100%
+  );
+}
+.scrim-bottom {
+  background: linear-gradient(
+    to top,
+    rgb(var(--void)) 0%,
+    rgb(var(--void) / 0.86) 20%,
+    rgb(var(--void) / 0.6) 42%,
+    rgb(var(--void) / 0.3) 64%,
+    rgb(var(--void) / 0.1) 82%,
+    rgb(var(--void) / 0) 100%
+  );
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
